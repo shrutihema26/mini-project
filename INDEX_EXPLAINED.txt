@@ -1,0 +1,1417 @@
+================================================================================
+                    INDEX.HTML - LINE-BY-LINE EXPLANATION
+================================================================================
+
+This document explains each line and section of the index.html file, which is
+the main user interface for the SMail Gmail Clone application.
+
+================================================================================
+PART 1: HTML DOCUMENT SETUP (Lines 1-10)
+================================================================================
+
+Line 1: <!DOCTYPE html>
+  └─ Declares this is an HTML5 document
+  └─ Tells browser to use HTML5 standards
+  └─ Must be the first line in any HTML file
+
+Line 2: <html lang="en">
+  └─ Opens the root HTML element
+  └─ lang="en" specifies the document language is English
+  └─ Helps browsers with text rendering and screen readers with pronunciation
+
+Line 3: <head>
+  └─ Opens the head section of the HTML document
+  └─ Contains metadata and references to external resources
+  └─ Content in head is NOT displayed on page (except <title>)
+
+Line 4:   <meta charset="UTF-8">
+  └─ Specifies character encoding for the document
+  └─ UTF-8 supports all languages and special characters
+  └─ Must be one of the first tags in <head>
+
+Line 5:   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  └─ Configures viewport for responsive design
+  └─ width=device-width: Make content width match device screen width
+  └─ initial-scale=1.0: Sets initial zoom level to 100%
+  └─ Essential for mobile-friendly websites
+
+Line 6:   <title>SMail</title>
+  └─ Sets the title shown in browser tab
+  └─ Page title for bookmarks and search engines
+  └─ "SMail" is the application name
+
+Line 7:   <link rel="stylesheet" href="styles.css">
+  └─ Imports external CSS stylesheet file
+  └─ rel="stylesheet" indicates this is a stylesheet
+  └─ href="styles.css" points to the CSS file in same directory
+  └─ Defines all colors, layouts, fonts, and responsive design
+
+Line 8:   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap">
+  └─ Imports Google Fonts from Google's CDN
+  └─ family=Google+Sans:wght@400;500;700 imports Google Sans font in 3 weights
+  └─ family=Roboto:wght@300;400;500;700 imports Roboto font in 4 weights
+  └─ display=swap: Shows fallback font while Google fonts load
+  └─ Makes the UI look like Gmail with proper typography
+
+Line 9:   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+  └─ Imports Material Design Icons library from Google
+  └─ Provides 1000+ icons for UI (mail, inbox, send, star, etc)
+  └─ family=Material+Icons+Outlined specifies outlined icon style
+  └─ Used throughout the interface with <span class="material-icons-outlined">
+
+Line 10: </head>
+  └─ Closes the head section
+
+================================================================================
+PART 2: BODY OPENING & LOGIN SCREEN (Lines 11-50)
+================================================================================
+
+Line 11: <body>
+  └─ Opens the body section
+  └─ All visible content on the page goes inside <body>
+
+Line 12: <!-- Login Screen -->
+  └─ HTML comment explaining the next section
+  └─ Not displayed on page, only visible in source code
+  └─ Helps organize code for readability
+
+Line 13:   <div id="loginScreen" class="login-screen">
+  └─ Main container for the login page
+  └─ id="loginScreen" unique identifier for this element
+  └─ class="login-screen" CSS styling for the login screen
+  └─ Initially visible, hidden after user logs in
+
+Line 14:     <div class="login-card">
+  └─ Card container for login content
+  └─ Creates the white rectangular box users see
+  └─ Centered on page using CSS flexbox
+
+Line 15:       <div class="login-left">
+  └─ Left side of login card
+  └─ Contains brand information and features list
+  └─ Shows SMail logo, name, and selling points
+
+Line 16:         <div class="brand-area">
+  └─ Container for application branding
+  └─ Groups logo, app name, and tagline together
+
+Line 17:           <span class="material-icons-outlined brand-logo">mail</span>
+  └─ Mail icon from Material Design Icons
+  └─ class="material-icons-outlined" activates icon display
+  └─ "mail" is the icon name (shows envelope icon)
+  └─ class="brand-logo" styles it large for main logo
+
+Line 18:           <h1>SMail</h1>
+  └─ Main heading "SMail" (application name)
+  └─ <h1> is semantic HTML for most important heading
+  └─ Displayed large and bold on page
+
+Line 19:           <p>Your smart email experience</p>
+  └─ Tagline or slogan for the application
+  └─ <p> is paragraph tag for text content
+  └─ Marketing message to attract users
+
+Line 20:         </div>
+  └─ Closes brand-area div
+
+Line 21:         <div class="features">
+  └─ Container for list of application features
+  └─ Shows what makes this app special
+
+Line 22:           <div class="feature"><span class="material-icons-outlined">security</span> Secure Google Sign-In</div>
+  └─ Feature 1: Security icon + "Secure Google Sign-In" text
+  └─ Shows this app has safe authentication
+  └─ Security icon from Material Icons
+
+Line 23:           <div class="feature"><span class="material-icons-outlined">inbox</span> Real Gmail Integration</div>
+  └─ Feature 2: Inbox icon + "Real Gmail Integration" text
+  └─ Shows this app connects to actual Gmail
+  └─ Inbox icon from Material Icons
+
+Line 24:           <div class="feature"><span class="material-icons-outlined">send</span> Send & Receive Emails</div>
+  └─ Feature 3: Send icon + "Send & Receive Emails" text
+  └─ Shows core email functionality
+  └─ Send icon from Material Icons
+
+Line 25:         </div>
+  └─ Closes features div
+
+Line 26:       </div>
+  └─ Closes login-left div
+
+Line 27:       <div class="login-right">
+  └─ Right side of login card
+  └─ Contains login form and Google sign-in button
+
+Line 28:         <h2>Welcome</h2>
+  └─ Heading on login form
+  └─ <h2> is secondary heading (less important than <h1>)
+  └─ Greeting message
+
+Line 29:         <p class="login-subtitle">Sign in to access your emails</p>
+  └─ Subtitle text explaining purpose of login
+  └─ class="login-subtitle" applies special styling (gray color, smaller)
+
+Line 30:         <button type="button" id="googleSignInBtn" class="google-oauth-btn">
+  └─ Google Sign-In button
+  └─ type="button" makes it a button (not form submit)
+  └─ id="googleSignInBtn" for JavaScript event listeners
+  └─ class="google-oauth-btn" for CSS styling to look like Google button
+  └─ Clicking this triggers OAuth flow
+
+Line 31-34:       <svg class="button-google-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  └─ SVG (Scalable Vector Graphics) element for Google logo
+  └─ Contains 4 path elements drawing Google's 4-color logo
+  └─ Blue (#4285F4), Green (#34A853), Yellow (#FBBC05), Red (#EA4335)
+  └─ Renders as vector graphic (scales to any size cleanly)
+  └─ path d="..." contains vector path instructions (drawing commands)
+
+Line 35:         </svg>
+  └─ Closes SVG element
+
+Line 36:           Sign in with Google
+  └─ Text displayed on button next to Google logo
+  └─ User instruction text
+
+Line 37:         </button>
+  └─ Closes sign-in button
+
+Line 38:         <div id="loginMessage" class="login-message hidden">
+  └─ Container for error/success messages during login
+  └─ id="loginMessage" for JavaScript to update with messages
+  └─ class="hidden" initially hidden with CSS (display: none)
+  └─ Shows messages like "Authenticating..." or "Login failed"
+
+Line 39:         </div>
+  └─ Closes loginMessage div
+
+Line 40:         <p class="login-footer">Protected by Google OAuth 2.0</p>
+  └─ Footer text reassuring users about security
+  └─ Shows this uses industry-standard OAuth 2.0
+  └─ Builds trust by mentioning Google security
+
+Line 41:       </div>
+  └─ Closes login-right div
+
+Line 42:     </div>
+  └─ Closes login-card div
+
+Line 43:   </div>
+  └─ Closes loginScreen div
+
+================================================================================
+PART 3: TOAST NOTIFICATION (Lines 44-49)
+================================================================================
+
+Line 44: <!-- Toast Notification -->
+  └─ Comment explaining toast notification system
+  └─ Toast = small notification that appears and disappears automatically
+
+Line 45:   <div id="toast" class="toast hidden">
+  └─ Container for toast notifications
+  └─ Initially hidden with class="hidden"
+  └─ JavaScript shows it to display messages like "Email sent!"
+  └─ id="toast" for JavaScript to control visibility
+
+Line 46:     <span class="material-icons-outlined toast-icon">check_circle</span>
+  └─ Green checkmark icon for success notification
+  └─ "check_circle" icon from Material Design
+  └─ Shows this is a positive/success message
+
+Line 47:     <span id="toastMessage"></span>
+  └─ Text content of the toast notification
+  └─ id="toastMessage" for JavaScript to insert message text
+  └─ Empty initially, filled by JavaScript with messages
+
+Line 48:   </div>
+  └─ Closes toast div
+
+================================================================================
+PART 4: MAIN APPLICATION HEADER (Lines 49-130)
+================================================================================
+
+Line 49: <!-- Main Application -->
+  └─ Comment marking start of main app interface
+  └─ Everything after this is the email interface (Gmail-like)
+
+Line 50:   <div id="mainApp" class="main-app hidden">
+  └─ Main application container
+  └─ id="mainApp" for JavaScript to show/hide
+  └─ class="hidden" initially hidden until user logs in
+  └─ Shown after successful Google authentication
+
+Line 51: <!-- Header -->
+  └─ Comment marking header section
+
+Line 52:     <header class="app-header">
+  └─ Page header (top bar)
+  └─ <header> semantic HTML element (not just a div)
+  └─ Contains logo, search, user menu
+  └─ Fixed at top, stays visible when scrolling
+
+Line 53:       <div class="header-left">
+  └─ Left side of header
+  └─ Contains menu button, logo, and app name
+
+Line 54:         <button class="icon-btn menu-toggle" id="menuToggle">
+  └─ Hamburger menu button for mobile
+  └─ class="icon-btn" styling for icon buttons
+  └─ id="menuToggle" for JavaScript to toggle sidebar
+  └─ Hidden on desktop, shown on mobile
+
+Line 55:           <span class="material-icons-outlined">menu</span>
+  └─ Hamburger menu icon (3 horizontal lines)
+  └─ "menu" is the Material Icons icon name
+
+Line 56:         </button>
+  └─ Closes menu button
+
+Line 57:         <span class="material-icons-outlined header-logo">mail</span>
+  └─ Mail icon displayed in header
+  └─ Large envelope icon identifying the app
+
+Line 58:         <h1 class="header-brand">SMail</h1>
+  └─ Application name in header
+  └─ "SMail" text displayed next to logo
+  └─ Reinforces brand identity
+
+Line 59:       </div>
+  └─ Closes header-left div
+
+Line 60:       <div class="header-center">
+  └─ Center of header
+  └─ Contains search functionality
+
+Line 61:         <div class="search-wrapper">
+  └─ Container for search input and icon
+
+Line 62:           <span class="material-icons-outlined search-icon">search</span>
+  └─ Magnifying glass icon for search
+  └─ "search" Material Icons icon
+
+Line 63:           <input type="text" id="searchInput" class="search-box" placeholder="Search in emails">
+  └─ Text input field for search queries
+  └─ type="text" accepts any text input
+  └─ id="searchInput" for JavaScript to read search query
+  └─ placeholder="Search in emails" shows example text when empty
+  └─ User types email sender, subject, or content to search
+
+Line 64:         </div>
+  └─ Closes search-wrapper div
+
+Line 65:       </div>
+  └─ Closes header-center div
+
+Line 66:       <div class="header-right">
+  └─ Right side of header
+  └─ Contains icons and user menu
+
+Line 67:         <button class="icon-btn" title="Support" id="supportBtn">
+  └─ Help/Support button
+  └─ class="icon-btn" styling for icon buttons
+  └─ title="Support" shows tooltip on hover
+  └─ id="supportBtn" for JavaScript event listener
+
+Line 68:           <span class="material-icons-outlined">help_outline</span>
+  └─ Question mark icon for help
+  └─ "help_outline" Material Icons icon
+
+Line 69:         </button>
+  └─ Closes support button
+
+Line 70:         <button class="icon-btn" title="Settings" id="settingsBtn">
+  └─ Settings button
+  └─ title="Settings" shows tooltip on hover
+  └─ id="settingsBtn" for JavaScript
+
+Line 71:           <span class="material-icons-outlined">settings</span>
+  └─ Gear icon for settings
+  └─ "settings" Material Icons icon
+
+Line 72:         </button>
+  └─ Closes settings button
+
+Line 73:         <button class="icon-btn" title="Google Apps" id="appsBtn">
+  └─ Google Apps menu button
+  └─ Would show other Google services like Drive, Calendar
+  └─ title="Google Apps" tooltip on hover
+  └─ id="appsBtn" for JavaScript
+
+Line 74:           <span class="material-icons-outlined">apps</span>
+  └─ Grid icon showing app launcher
+  └─ "apps" Material Icons icon
+
+Line 75:         </button>
+  └─ Closes apps button
+
+Line 76:         <div class="user-menu" id="userMenu">
+  └─ Container for user profile section
+  └─ id="userMenu" for JavaScript control
+  └─ Contains avatar and dropdown menu
+
+Line 77:           <div class="user-avatar" id="userAvatar"></div>
+  └─ Display of user's profile picture
+  └─ id="userAvatar" for JavaScript to insert user's photo
+  └─ Initially empty, filled after login with user's Google avatar
+
+Line 78:           <div class="user-dropdown hidden" id="userDropdown">
+  └─ Dropdown menu showing when user clicks avatar
+  └─ class="hidden" initially hidden
+  └─ id="userDropdown" for JavaScript to show/hide on click
+  └─ Contains user info and logout option
+
+Line 79:             <div class="dropdown-header">
+  └─ Top section of dropdown with user info
+
+Line 80:               <div class="dropdown-avatar" id="dropdownAvatar"></div>
+  └─ User's profile picture in dropdown
+  └─ id="dropdownAvatar" for JavaScript to insert photo
+
+Line 81:               <div class="dropdown-info">
+  └─ Container for name and email in dropdown
+
+Line 82:                 <div class="dropdown-name" id="dropdownName"></div>
+  └─ User's full name displayed in dropdown
+  └─ id="dropdownName" for JavaScript to insert name
+
+Line 83:                 <div class="dropdown-email" id="dropdownEmail"></div>
+  └─ User's email address displayed in dropdown
+  └─ id="dropdownEmail" for JavaScript to insert email
+
+Line 84:               </div>
+  └─ Closes dropdown-info div
+
+Line 85:             </div>
+  └─ Closes dropdown-header div
+
+Line 86:             <hr>
+  └─ Horizontal line separator in dropdown menu
+  └─ Visual divider between user info and menu items
+
+Line 87:             <button id="logoutBtn" class="dropdown-item">
+  └─ Logout button in dropdown
+  └─ id="logoutBtn" for JavaScript logout functionality
+  └─ class="dropdown-item" styling to match dropdown menu style
+  └─ Clicking logs user out and returns to login screen
+
+Line 88:               <span class="material-icons-outlined">logout</span> Sign Out
+  └─ Logout icon (arrow exiting door)
+  └─ "logout" Material Icons icon
+  └─ "Sign Out" text next to icon
+
+Line 89:             </button>
+  └─ Closes logout button
+
+Line 90:           </div>
+  └─ Closes user-dropdown div
+
+Line 91:         </div>
+  └─ Closes user-menu div
+
+Line 92:       </div>
+  └─ Closes header-right div
+
+Line 93:     </header>
+  └─ Closes header element
+
+================================================================================
+PART 5: MAIN CONTENT AREA - SIDEBAR (Lines 94-190)
+================================================================================
+
+Line 94: <!-- Main Content -->
+  └─ Comment marking main content section
+
+Line 95:     <div class="main-content">
+  └─ Main content container
+  └─ Holds sidebar, email list, and email viewer
+  └─ Uses flexbox layout for side-by-side arrangement
+
+Line 96: <!-- Sidebar -->
+  └─ Comment marking sidebar section
+
+Line 97:       <aside class="sidebar" id="sidebar">
+  └─ Left sidebar panel
+  └─ <aside> semantic HTML for sidebar content
+  └─ id="sidebar" for JavaScript to show/hide on mobile
+  └─ Contains compose button and folder navigation
+
+Line 98:         <button id="composeBtn" class="compose-btn">
+  └─ "Compose" button to write new emails
+  └─ id="composeBtn" for JavaScript to open compose window
+  └─ class="compose-btn" styling (blue button, full width)
+  └─ Clicking opens compose popup at bottom-right
+
+Line 99:           <span class="material-icons-outlined">edit</span>
+  └─ Pencil/edit icon for compose
+  └─ "edit" Material Icons icon
+
+Line 100:          <span>Compose</span>
+  └─ Text label "Compose"
+  └─ Shows purpose of button
+
+Line 101:        </button>
+  └─ Closes compose button
+
+Line 102:        <nav class="folder-nav">
+  └─ Navigation list for email folders
+  └─ <nav> semantic HTML for navigation area
+  └─ Contains buttons for inbox, starred, sent, drafts, etc.
+
+Line 103:          <button class="folder-btn active" data-folder="inbox">
+  └─ Inbox folder button
+  └─ class="folder-btn" styling for folder buttons
+  └─ class="active" shows this is currently selected
+  └─ data-folder="inbox" tells JavaScript which folder this is
+  └─ Clicking shows emails in inbox
+
+Line 104:            <span class="material-icons-outlined">inbox</span>
+  └─ Inbox icon (mail tray)
+  └─ "inbox" Material Icons icon
+
+Line 105:            <span class="folder-label">Inbox</span>
+  └─ Text label "Inbox"
+  └─ class="folder-label" styling (grows to fill space)
+
+Line 106:            <span class="unread-badge" id="inboxBadge"></span>
+  └─ Badge showing number of unread emails
+  └─ id="inboxBadge" for JavaScript to update with count
+  └─ class="unread-badge" styling (red circle with number)
+  └─ Initially empty, filled with unread count
+
+Line 107:          </button>
+  └─ Closes inbox button
+
+Line 108:          <button class="folder-btn" data-folder="starred">
+  └─ Starred folder button (marked important)
+  └─ data-folder="starred" identifies this folder
+
+Line 109:            <span class="material-icons-outlined">star</span>
+  └─ Star icon (favorite)
+  └─ "star" Material Icons icon
+
+Line 110:            <span class="folder-label">Starred</span>
+  └─ Text label "Starred"
+
+Line 111:          </button>
+  └─ Closes starred button
+
+Line 112:          <button class="folder-btn" data-folder="snoozed">
+  └─ Snoozed folder (emails hidden until later)
+  └─ data-folder="snoozed"
+
+Line 113:            <span class="material-icons-outlined">schedule</span>
+  └─ Clock icon for time/scheduling
+  └─ "schedule" Material Icons icon
+
+Line 114:            <span class="folder-label">Snoozed</span>
+  └─ Text label "Snoozed"
+
+Line 115:          </button>
+  └─ Closes snoozed button
+
+Line 116:          <button class="folder-btn" data-folder="sent">
+  └─ Sent folder (emails user sent)
+  └─ data-folder="sent"
+
+Line 117:            <span class="material-icons-outlined">send</span>
+  └─ Send/arrow icon
+  └─ "send" Material Icons icon
+
+Line 118:            <span class="folder-label">Sent</span>
+  └─ Text label "Sent"
+
+Line 119:          </button>
+  └─ Closes sent button
+
+Line 120:          <button class="folder-btn" data-folder="drafts">
+  └─ Drafts folder (unsent emails)
+  └─ data-folder="drafts"
+
+Line 121:            <span class="material-icons-outlined">drafts</span>
+  └─ Drafts icon
+  └─ "drafts" Material Icons icon
+
+Line 122:            <span class="folder-label">Drafts</span>
+  └─ Text label "Drafts"
+
+Line 123:            <span class="draft-count" id="draftBadge"></span>
+  └─ Badge showing number of drafts
+  └─ id="draftBadge" for JavaScript to update count
+
+Line 124:          </button>
+  └─ Closes drafts button
+
+Line 125:          <button class="folder-btn more-toggle" id="moreToggle">
+  └─ "More" button to show additional folders
+  └─ id="moreToggle" for JavaScript to toggle more folders
+  └─ class="more-toggle" styling
+
+Line 126:            <span class="material-icons-outlined">expand_more</span>
+  └─ Down arrow icon (indicates expandable)
+  └─ "expand_more" Material Icons icon
+
+Line 127:            <span class="folder-label">More</span>
+  └─ Text label "More"
+
+Line 128:          </button>
+  └─ Closes more button
+
+Line 129:          <div class="more-folders hidden" id="moreFolders">
+  └─ Container for additional folders (hidden by default)
+  └─ id="moreFolders" for JavaScript to show/hide
+  └─ class="hidden" initially hidden
+
+Line 130:            <button class="folder-btn" data-folder="important">
+  └─ Important folder button
+  └─ data-folder="important"
+
+Line 131:              <span class="material-icons-outlined">label_important</span>
+  └─ Important label icon
+  └─ "label_important" Material Icons icon
+
+Line 132:              <span class="folder-label">Important</span>
+  └─ Text label "Important"
+
+Line 133:            </button>
+  └─ Closes important button
+
+Line 134:            <button class="folder-btn" data-folder="spam">
+  └─ Spam folder button
+  └─ data-folder="spam"
+
+Line 135:              <span class="material-icons-outlined">report</span>
+  └─ Report/flag icon
+  └─ "report" Material Icons icon
+
+Line 136:              <span class="folder-label">Spam</span>
+  └─ Text label "Spam"
+
+Line 137:            </button>
+  └─ Closes spam button
+
+Line 138:            <button class="folder-btn" data-folder="trash">
+  └─ Trash/delete folder button
+  └─ data-folder="trash"
+
+Line 139:              <span class="material-icons-outlined">delete</span>
+  └─ Delete icon (trash can)
+  └─ "delete" Material Icons icon
+
+Line 140:              <span class="folder-label">Trash</span>
+  └─ Text label "Trash"
+
+Line 141:            </button>
+  └─ Closes trash button
+
+Line 142:            <button class="folder-btn" data-folder="all">
+  └─ All Mail folder (shows everything)
+  └─ data-folder="all"
+
+Line 143:              <span class="material-icons-outlined">all_inbox</span>
+  └─ All inbox icon
+  └─ "all_inbox" Material Icons icon
+
+Line 144:              <span class="folder-label">All Mail</span>
+  └─ Text label "All Mail"
+
+Line 145:            </button>
+  └─ Closes all mail button
+
+Line 146:          </div>
+  └─ Closes more-folders div
+
+Line 147:        </nav>
+  └─ Closes folder-nav
+
+Line 148:        <div class="sidebar-divider"></div>
+  └─ Horizontal line separating folders from labels
+  └─ Visual divider in sidebar
+
+Line 149:        <div class="labels-section">
+  └─ Container for custom labels section
+  └─ Shows user-created email labels
+
+Line 150:          <div class="labels-header">
+  └─ Header of labels section
+
+Line 151:            <span>Labels</span>
+  └─ Text label "Labels"
+
+Line 152:            <button class="icon-btn label-add" title="Create new label">
+  └─ Button to create new custom label
+  └─ title="Create new label" tooltip on hover
+
+Line 153:              <span class="material-icons-outlined">add</span>
+  └─ Plus/add icon
+  └─ "add" Material Icons icon
+
+Line 154:            </button>
+  └─ Closes add label button
+
+Line 155:          </div>
+  └─ Closes labels-header
+
+Line 156:        </div>
+  └─ Closes labels-section
+
+Line 157:      </aside>
+  └─ Closes sidebar
+
+================================================================================
+PART 6: EMAIL LIST SECTION (Lines 158-210)
+================================================================================
+
+Line 158: <!-- Email List -->
+  └─ Comment marking email list section
+
+Line 159:       <div class="email-list-container" id="emailListContainer">
+  └─ Main container for email list
+  └─ id="emailListContainer" for JavaScript to manage list
+  └─ Occupies center of main content area
+
+Line 160:         <div class="list-toolbar">
+  └─ Toolbar above email list
+  └─ Contains action buttons and controls
+
+Line 161:           <div class="toolbar-left">
+  └─ Left side of toolbar
+
+Line 162:             <input type="checkbox" class="list-checkbox-all" id="selectAllCheckbox" title="Select all">
+  └─ Checkbox to select/deselect all emails
+  └─ type="checkbox" creates checkbox
+  └─ id="selectAllCheckbox" for JavaScript to control
+  └─ title="Select all" tooltip on hover
+  └─ Used for batch operations (delete, move, etc.)
+
+Line 163:             <button class="icon-btn toolbar-icon" title="Refresh" id="refreshBtn2">
+  └─ Refresh button to reload email list
+  └─ id="refreshBtn2" for JavaScript
+  └─ Clicking fetches latest emails from Gmail API
+
+Line 164:               <span class="material-icons-outlined">refresh</span>
+  └─ Circular arrow icon (refresh symbol)
+  └─ "refresh" Material Icons icon
+
+Line 165:             </button>
+  └─ Closes refresh button
+
+Line 166:             <button class="icon-btn toolbar-icon" title="More">
+  └─ More options button
+  └─ Would open menu with additional actions
+
+Line 167:               <span class="material-icons-outlined">more_vert</span>
+  └─ Three vertical dots icon (more options)
+  └─ "more_vert" Material Icons icon
+
+Line 168:             </button>
+  └─ Closes more button
+
+Line 169:           </div>
+  └─ Closes toolbar-left
+
+Line 170:           <div class="toolbar-right">
+  └─ Right side of toolbar
+
+Line 171:             <span class="email-count" id="emailCount"></span>
+  └─ Displays count of emails shown
+  └─ id="emailCount" for JavaScript to update with number
+  └─ Shows "1-20 of 100" type messages
+
+Line 172:             <button class="icon-btn toolbar-icon" title="Newer" id="newerBtn">
+  └─ Button to show newer/earlier emails
+  └─ id="newerBtn" for pagination
+  └─ Clicking goes to previous page of emails
+
+Line 173:               <span class="material-icons-outlined">chevron_left</span>
+  └─ Left arrow icon
+  └─ "chevron_left" Material Icons icon
+
+Line 174:             </button>
+  └─ Closes newer button
+
+Line 175:             <button class="icon-btn toolbar-icon" title="Older" id="olderBtn">
+  └─ Button to show older emails
+  └─ id="olderBtn" for pagination
+  └─ Clicking goes to next page of emails
+
+Line 176:               <span class="material-icons-outlined">chevron_right</span>
+  └─ Right arrow icon
+  └─ "chevron_right" Material Icons icon
+
+Line 177:             </button>
+  └─ Closes older button
+
+Line 178:           </div>
+  └─ Closes toolbar-right
+
+Line 179:         </div>
+  └─ Closes list-toolbar
+
+Line 180:         <div id="loadingSpinner" class="loading-state hidden">
+  └─ Loading indicator shown while fetching emails
+  └─ class="hidden" initially hidden
+  └─ Shows spinner animation when emails are loading
+
+Line 181:           <div class="spinner"></div>
+  └─ Animated spinner element
+  └─ CSS animation shows rotating circle
+
+Line 182:           <span>Loading emails...</span>
+  └─ Text saying "Loading emails..."
+  └─ Tells user the app is fetching data
+
+Line 183:         </div>
+  └─ Closes loading-state div
+
+Line 184:         <div id="emailList" class="email-list"></div>
+  └─ Main container for email list items
+  └─ id="emailList" for JavaScript to insert email elements
+  └─ Each email is a <div> added here dynamically
+
+Line 185:         <div id="emptyState" class="empty-state hidden">
+  └─ Message shown when folder has no emails
+  └─ class="hidden" initially hidden
+  └─ Shows when folder is empty
+
+Line 186:           <span class="material-icons-outlined empty-icon">markunread_mailbox</span>
+  └─ Empty mailbox icon
+  └─ "markunread_mailbox" Material Icons icon
+
+Line 187:           <p>No emails in this folder</p>
+  └─ Text message "No emails in this folder"
+  └─ Explains why list is empty
+
+Line 188:         </div>
+  └─ Closes empty-state
+
+Line 189:       </div>
+  └─ Closes email-list-container
+
+================================================================================
+PART 7: EMAIL VIEWER SECTION (Lines 190-290)
+================================================================================
+
+Line 190: <!-- Email Viewer (hidden by default, shown when email is opened) -->
+  └─ Comment explaining email viewer
+  └─ Shows full email content when user clicks on an email
+
+Line 191:       <div id="emailViewer" class="email-viewer hidden">
+  └─ Container for viewing full email
+  └─ id="emailViewer" for JavaScript to show/hide
+  └─ class="hidden" initially hidden
+  └─ Shown when user clicks on email in list
+
+Line 192:         <div class="viewer-toolbar">
+  └─ Toolbar with action buttons for email
+
+Line 193:           <div class="viewer-toolbar-left">
+  └─ Left side of viewer toolbar
+
+Line 194:             <button id="backBtn" class="toolbar-btn" title="Back to inbox">
+  └─ Back button to return to email list
+  └─ id="backBtn" for JavaScript to hide viewer and show list
+  └─ Clicking hides this email and shows email list again
+
+Line 195:               <span class="material-icons-outlined">arrow_back</span>
+  └─ Left arrow icon
+  └─ "arrow_back" Material Icons icon
+
+Line 196:             </button>
+  └─ Closes back button
+
+Line 197:             <button id="archiveBtn" class="toolbar-btn" title="Archive">
+  └─ Archive button to hide email from inbox
+  └─ Archives move emails away from inbox but keep them
+
+Line 198:               <span class="material-icons-outlined">archive</span>
+  └─ Archive icon (down arrow into box)
+  └─ "archive" Material Icons icon
+
+Line 199:             </button>
+  └─ Closes archive button
+
+Line 200:             <button id="reportSpamBtn" class="toolbar-btn" title="Report spam">
+  └─ Report spam button
+  └─ Marks email as spam/phishing
+
+Line 201:               <span class="material-icons-outlined">report</span>
+  └─ Report/flag icon
+  └─ "report" Material Icons icon
+
+Line 202:             </button>
+  └─ Closes report spam button
+
+Line 203:             <button id="deleteBtn" class="toolbar-btn delete-action" title="Delete">
+  └─ Delete button to remove email
+  └─ class="delete-action" special styling (red color)
+
+Line 204:               <span class="material-icons-outlined">delete</span>
+  └─ Delete/trash icon
+  └─ "delete" Material Icons icon
+
+Line 205:             </button>
+  └─ Closes delete button
+
+Line 206:             <span class="toolbar-divider"></span>
+  └─ Visual divider between button groups
+  └─ Separates destructive actions from others
+
+Line 207:             <button id="markUnreadBtn" class="toolbar-btn" title="Mark as unread">
+  └─ Mark as unread button
+  └─ Sets email back to unread state
+
+Line 208:               <span class="material-icons-outlined">markunread</span>
+  └─ Unread/envelope icon
+  └─ "markunread" Material Icons icon
+
+Line 209:             </button>
+  └─ Closes mark unread button
+
+Line 210:             <button id="snoozeBtn" class="toolbar-btn" title="Snooze">
+  └─ Snooze button to hide email temporarily
+  └─ Email reappears after selected time
+
+Line 211:               <span class="material-icons-outlined">schedule</span>
+  └─ Clock/schedule icon
+  └─ "schedule" Material Icons icon
+
+Line 212:             </button>
+  └─ Closes snooze button
+
+Line 213:             <button id="moveToBtn" class="toolbar-btn" title="Move to">
+  └─ Move to folder button
+  └─ Moves email to different folder
+
+Line 214:               <span class="material-icons-outlined">drive_file_move</span>
+  └─ File move icon
+  └─ "drive_file_move" Material Icons icon
+
+Line 215:             </button>
+  └─ Closes move to button
+
+Line 216:             <button id="labelBtn" class="toolbar-btn" title="Labels">
+  └─ Add label/tag to email button
+  └─ Labels organize emails with custom tags
+
+Line 217:               <span class="material-icons-outlined">label</span>
+  └─ Label/tag icon
+  └─ "label" Material Icons icon
+
+Line 218:             </button>
+  └─ Closes label button
+
+Line 219:           </div>
+  └─ Closes viewer-toolbar-left
+
+Line 220:           <div class="viewer-toolbar-right">
+  └─ Right side of viewer toolbar
+
+Line 221:             <button id="replyBtn" class="toolbar-btn" title="Reply">
+  └─ Reply to email button
+  └─ Opens reply compose window
+
+Line 222:               <span class="material-icons-outlined">reply</span>
+  └─ Reply arrow icon
+  └─ "reply" Material Icons icon
+
+Line 223:             </button>
+  └─ Closes reply button
+
+Line 224:             <button id="forwardBtn" class="toolbar-btn" title="Forward">
+  └─ Forward email button
+  └─ Opens forward compose window
+
+Line 225:               <span class="material-icons-outlined">forward</span>
+  └─ Forward arrow icon
+  └─ "forward" Material Icons icon
+
+Line 226:             </button>
+  └─ Closes forward button
+
+Line 227:             <button id="starBtn" class="toolbar-btn" title="Star">
+  └─ Star/favorite button
+  └─ Marks email as important
+
+Line 228:               <span class="material-icons-outlined">star_border</span>
+  └─ Empty star icon (not starred)
+  └─ "star_border" Material Icons icon
+  └─ Changes to filled star when clicked
+
+Line 229:             </button>
+  └─ Closes star button
+
+Line 230:             <button class="toolbar-btn" title="More">
+  └─ More options button
+
+Line 231:               <span class="material-icons-outlined">more_vert</span>
+  └─ Three vertical dots icon
+  └─ "more_vert" Material Icons icon
+
+Line 232:             </button>
+  └─ Closes more options button
+
+Line 233:           </div>
+  └─ Closes viewer-toolbar-right
+
+Line 234:         </div>
+  └─ Closes viewer-toolbar
+
+Line 235:         <div class="viewer-content">
+  └─ Main content area of email viewer
+  └─ Shows email details and body
+
+Line 236:           <h2 id="emailSubject" class="viewer-subject"></h2>
+  └─ Email subject line (title)
+  └─ id="emailSubject" for JavaScript to insert subject text
+
+Line 237:           <div class="viewer-meta">
+  └─ Container for email metadata (sender, recipient, date)
+
+Line 238:             <div class="sender-avatar" id="senderAvatar"></div>
+  └─ Sender's profile picture
+  └─ id="senderAvatar" for JavaScript to insert sender's photo
+
+Line 239:             <div class="sender-info">
+  └─ Container for sender information
+
+Line 240:               <div class="sender-name" id="emailFrom"></div>
+  └─ Sender's name
+  └─ id="emailFrom" for JavaScript to insert sender name
+
+Line 241:               <div class="sender-detail">to <span id="emailTo"></span> &middot; <span id="emailDate"></span></div>
+  └─ Recipient and email date
+  └─ "to [recipient] • [date]"
+  └─ &middot; is HTML entity for middle dot (•)
+  └─ id="emailTo" for recipient email
+  └─ id="emailDate" for email sent date
+
+Line 242:             </div>
+  └─ Closes sender-info
+
+Line 243:           </div>
+  └─ Closes viewer-meta
+
+Line 244:           <!-- Scam Detection Banner -->
+  └─ Comment marking scam detection section
+
+Line 245:           <div id="scamBanner" class="scam-banner hidden">
+  └─ Banner warning if email is spam/scam
+  └─ class="hidden" initially hidden
+  └─ Shown if scam detector identifies suspicious email
+  └─ id="scamBanner" for JavaScript to update
+
+Line 246:             <div class="scam-banner-header">
+  └─ Header of scam warning banner
+
+Line 247:               <div class="scam-banner-title">
+  └─ Title section of warning
+
+Line 248:                 <span class="material-icons-outlined scam-icon" id="scamIcon">shield</span>
+  └─ Shield icon for security warning
+  └─ "shield" Material Icons icon
+  └─ id="scamIcon" for JavaScript to change icon/color
+
+Line 249:                 <span id="scamLevel">Checking...</span>
+  └─ Risk level text (Checking..., Safe, Risky, Dangerous)
+  └─ id="scamLevel" for JavaScript to update
+
+Line 250:                 <span class="scam-score-badge" id="scamScoreBadge"></span>
+  └─ Risk score badge (percentage or level)
+  └─ id="scamScoreBadge" for JavaScript to update
+
+Line 251:               </div>
+  └─ Closes scam-banner-title
+
+Line 252:               <button class="scam-toggle-btn" id="scamToggleBtn" title="Show details">
+  └─ Button to expand/collapse scam details
+  └─ Shows/hides detailed scam analysis
+
+Line 253:                 <span class="material-icons-outlined">expand_more</span>
+  └─ Down arrow icon (expandable)
+  └─ "expand_more" Material Icons icon
+
+Line 254:               </button>
+  └─ Closes scam toggle button
+
+Line 255:             </div>
+  └─ Closes scam-banner-header
+
+Line 256:             <p class="scam-summary" id="scamSummary"></p>
+  └─ Summary text of scam warning
+  └─ id="scamSummary" for JavaScript to insert warning text
+  └─ Example: "This email shows signs of phishing"
+
+Line 257:             <div class="scam-details hidden" id="scamDetails">
+  └─ Detailed scam analysis (hidden by default)
+  └─ id="scamDetails" for JavaScript to show/hide
+  └─ Expanded when user clicks toggle button
+
+Line 258:               <div class="scam-indicators" id="scamIndicators"></div>
+  └─ List of suspicious indicators found
+  └─ id="scamIndicators" for JavaScript to insert list
+  └─ Example: "Unknown sender address", "Request for password"
+
+Line 259:               <div class="scam-recommendations" id="scamRecommendations"></div>
+  └─ Safety recommendations for user
+  └─ id="scamRecommendations" for JavaScript to insert text
+  └─ Example: "Do not click links", "Do not reply with personal info"
+
+Line 260:             </div>
+  └─ Closes scam-details
+
+Line 261:           </div>
+  └─ Closes scam-banner
+
+Line 262:           <div id="emailBody" class="email-body"></div>
+  └─ Main email content/body text
+  └─ id="emailBody" for JavaScript to insert email HTML content
+  └─ Contains the actual email message from sender
+
+Line 263:         </div>
+  └─ Closes viewer-content
+
+Line 264:       </div>
+  └─ Closes email-viewer
+
+================================================================================
+PART 8: COMPOSE WINDOW SECTION (Lines 265-330)
+================================================================================
+
+Line 265: <!-- Compose Window (Gmail bottom-right style) -->
+  └─ Comment explaining compose window
+  └─ Floating window like Gmail's for writing emails
+
+Line 266:   <div id="composeModal" class="compose-popup hidden">
+  └─ Main compose window container
+  └─ class="hidden" initially hidden
+  └─ id="composeModal" for JavaScript to show/hide
+  └─ Floats at bottom-right of screen like Gmail
+
+Line 267:     <div class="compose-window">
+  └─ Inner window container
+
+Line 268:       <div class="compose-header">
+  └─ Header bar of compose window
+  └─ Contains title and control buttons
+
+Line 269:         <span>New Message</span>
+  └─ Title "New Message"
+  └─ Shows this is a new email (not reply/forward)
+
+Line 270:         <div class="compose-header-actions">
+  └─ Container for header buttons
+
+Line 271:           <button class="compose-header-btn" title="Minimize" id="minimizeComposeBtn">
+  └─ Minimize button (hide window but keep in taskbar)
+  └─ Collapses compose window to header only
+
+Line 272:             <span class="material-icons-outlined">minimize</span>
+  └─ Minimize icon (horizontal line)
+  └─ "minimize" Material Icons icon
+
+Line 273:           </button>
+  └─ Closes minimize button
+
+Line 274:           <button class="compose-header-btn" title="Full screen" id="expandComposeBtn">
+  └─ Full screen button
+  └─ Expands compose window to fill screen
+
+Line 275:             <span class="material-icons-outlined">open_in_full</span>
+  └─ Full screen icon
+  └─ "open_in_full" Material Icons icon
+
+Line 276:           </button>
+  └─ Closes full screen button
+
+Line 277:           <button class="compose-header-btn" id="closeComposeBtn">
+  └─ Close button
+  └─ Closes compose window (asks to save draft if needed)
+
+Line 278:             <span class="material-icons-outlined">close</span>
+  └─ X/close icon
+  └─ "close" Material Icons icon
+
+Line 279:           </button>
+  └─ Closes close button
+
+Line 280:         </div>
+  └─ Closes compose-header-actions
+
+Line 281:       </div>
+  └─ Closes compose-header
+
+Line 282:       <form id="composeForm">
+  └─ Form element for email composition
+  └─ <form> semantic HTML for input form
+  └─ id="composeForm" for JavaScript to handle submission
+  └─ Submitting sends the email
+
+Line 283:         <div class="compose-field">
+  └─ Container for "To" field
+
+Line 284:           <label>To</label>
+  └─ Label "To" for recipient field
+  └─ <label> accessible label element
+
+Line 285:           <input type="email" id="composeTo" required>
+  └─ Email input field for recipient
+  └─ type="email" validates email format
+  └─ id="composeTo" for JavaScript to read recipient
+  └─ required means user must enter before sending
+
+Line 286:         </div>
+  └─ Closes compose-field for "To"
+
+Line 287:         <div class="compose-field">
+  └─ Container for "Subject" field
+
+Line 288:           <label>Subject</label>
+  └─ Label "Subject"
+
+Line 289:           <input type="text" id="composeSubject" required>
+  └─ Text input for email subject
+  └─ id="composeSubject" for JavaScript to read subject
+  └─ required means user must enter before sending
+
+Line 290:         </div>
+  └─ Closes compose-field for "Subject"
+
+Line 291:         <textarea id="composeBody" placeholder="" required></textarea>
+  └─ Text area for email body/message content
+  └─ <textarea> allows multi-line text input
+  └─ id="composeBody" for JavaScript to read message
+  └─ required means user must enter before sending
+  └─ placeholder="" (empty, could show example)
+
+Line 292:         <div class="compose-actions">
+  └─ Container for action buttons below email
+
+Line 293:           <button type="submit" class="send-btn">
+  └─ Send email button
+  └─ type="submit" submits the form
+  └─ Submitting form sends email via backend API
+
+Line 294:             <span class="material-icons-outlined">send</span> Send
+  └─ Send icon (paper airplane) and text "Send"
+  └─ "send" Material Icons icon
+
+Line 295:           </button>
+  └─ Closes send button
+
+Line 296:           <div class="compose-toolbar-icons">
+  └─ Container for formatting and attachment buttons
+
+Line 297:             <button type="button" class="compose-tool-btn" title="Formatting options">
+  └─ Text formatting button
+  └─ type="button" doesn't submit form
+  └─ Opens text formatting menu (bold, italic, underline, etc.)
+
+Line 298:               <span class="material-icons-outlined">text_format</span>
+  └─ Text formatting icon (A with underline)
+  └─ "text_format" Material Icons icon
+
+Line 299:             </button>
+  └─ Closes formatting button
+
+Line 300:             <button type="button" class="compose-tool-btn" title="Attach files">
+  └─ Attach files button
+  └─ Opens file picker to add attachments
+
+Line 301:               <span class="material-icons-outlined">attach_file</span>
+  └─ Attachment/paperclip icon
+  └─ "attach_file" Material Icons icon
+
+Line 302:             </button>
+  └─ Closes attach button
+
+Line 303:             <button type="button" class="compose-tool-btn" title="Insert link">
+  └─ Insert link button
+  └─ Adds hyperlink to email
+
+Line 304:               <span class="material-icons-outlined">insert_link</span>
+  └─ Link icon (chain)
+  └─ "insert_link" Material Icons icon
+
+Line 305:             </button>
+  └─ Closes link button
+
+Line 306:             <button type="button" class="compose-tool-btn" title="Insert emoji">
+  └─ Insert emoji button
+  └─ Adds emoji picker
+
+Line 307:               <span class="material-icons-outlined">mood</span>
+  └─ Emoji/smiley face icon
+  └─ "mood" Material Icons icon
+
+Line 308:             </button>
+  └─ Closes emoji button
+
+Line 309:             <button type="button" class="compose-tool-btn" title="Insert photo">
+  └─ Insert photo button
+  └─ Adds image to email
+
+Line 310:               <span class="material-icons-outlined">insert_photo</span>
+  └─ Photo/image icon
+  └─ "insert_photo" Material Icons icon
+
+Line 311:             </button>
+  └─ Closes photo button
+
+Line 312:           </div>
+  └─ Closes compose-toolbar-icons
+
+Line 313:           <div style="margin-left:auto;display:flex;align-items:center;gap:4px">
+  └─ Container for final action buttons
+  └─ style="..." inline CSS
+  └─ margin-left:auto pushes buttons to right
+  └─ display:flex arranges buttons horizontally
+  └─ align-items:center vertically centers items
+  └─ gap:4px adds 4px space between buttons
+
+Line 314:             <button type="button" class="compose-tool-btn" id="draftBtn" title="More options">
+  └─ More options button
+  └─ id="draftBtn" for JavaScript
+
+Line 315:               <span class="material-icons-outlined">more_vert</span>
+  └─ Three vertical dots icon
+  └─ "more_vert" Material Icons icon
+
+Line 316:             </button>
+  └─ Closes more options button
+
+Line 317:             <button type="button" class="compose-tool-btn discard" id="cancelBtn" title="Discard">
+  └─ Discard button
+  └─ class="discard" special styling (red color for danger)
+  └─ Discards draft without saving
+
+Line 318:               <span class="material-icons-outlined">delete</span>
+  └─ Delete/trash icon
+  └─ "delete" Material Icons icon
+
+Line 319:             </button>
+  └─ Closes discard button
+
+Line 320:           </div>
+  └─ Closes action buttons container
+
+Line 321:         </div>
+  └─ Closes compose-actions
+
+Line 322:       </form>
+  └─ Closes compose form
+
+Line 323:     </div>
+  └─ Closes compose-window
+
+Line 324:   </div>
+  └─ Closes compose-modal
+
+================================================================================
+PART 9: SCRIPT AND FOOTER (Lines 325-330)
+================================================================================
+
+Line 325: <!-- Hidden span for legacy JS references -->
+  └─ Comment explaining hidden element
+
+Line 326:   <span id="userEmail" class="hidden"></span>
+  └─ Hidden element storing user's email
+  └─ id="userEmail" for JavaScript to read/set
+  └─ class="hidden" hides from display (display: none)
+  └─ Used by JavaScript to track current logged-in user
+
+Line 327:
+  └─ Blank line
+
+Line 328:   <script src="app.js"></script>
+  └─ Imports JavaScript file app.js
+  └─ <script src="..."> loads external JavaScript
+  └─ app.js contains all event handlers and app logic
+  └─ Must be at end of <body> so HTML loads first
+
+Line 329: </body>
+  └─ Closes body element
+
+Line 330: </html>
+  └─ Closes html element
+  └─ End of HTML document
+
+================================================================================
+SUMMARY OF KEY ELEMENTS
+================================================================================
+
+1. STRUCTURE
+   - <!DOCTYPE html> and <html> wrap everything
+   - <head> contains metadata and imports
+   - <body> contains all visible content
+
+2. MAIN SECTIONS
+   - Login Screen: Initial page for authentication
+   - Main App: Email interface (visible after login)
+   - Toast: Floating notifications
+   - Compose Modal: Floating email composer
+
+3. KEY IDS FOR JAVASCRIPT
+   - Element IDs (id="...") are hooks for JavaScript
+   - JavaScript uses IDs to:
+     * Show/hide elements
+     * Insert content dynamically
+     * Attach event listeners (click, submit, etc)
+     * Update values and attributes
+
+4. MATERIAL ICONS
+   - Every icon uses Material Design Icons library
+   - Icon name goes inside <span>: <span class="material-icons-outlined">name</span>
+   - Examples: mail, send, delete, star, etc.
+
+5. SEMANTIC HTML
+   - <header>, <aside>, <nav>: Structural elements
+   - <form>: Groups form inputs
+   - <button>: Interactive buttons
+   - <input>, <textarea>: User input fields
+
+6. CLASSES VS IDS
+   - class="..." for styling (CSS)
+   - id="..." for JavaScript control
+   - Elements can have both class and id
+
+7. HIDDEN ELEMENTS
+   - class="hidden" initially hidden elements
+   - JavaScript shows them with JavaScript when needed
+   - Examples: loginScreen hidden until logout, emailViewer hidden until email clicked
+
+8. DATA ATTRIBUTES
+   - data-folder="inbox" stores custom data
+   - JavaScript reads with element.dataset.folder
+   - Identifies which folder button was clicked
+
+9. ICONS AND BUTTONS
+   - <button> for clickable actions
+   - <span class="material-icons-outlined"> for icons
+   - Combining both: button contains icon + text
+
+10. FORM ELEMENTS
+    - <form id="composeForm"> wraps compose inputs
+    - <input type="email"> validates email format
+    - <textarea> for multi-line text
+    - <button type="submit"> submits form
+
+================================================================================
+CONCLUSION
+================================================================================
+
+The index.html file is the complete user interface structure. Every element
+has an id or class for JavaScript to:
+- Show/hide sections (login vs main app)
+- Insert dynamic content (emails, user info)
+- Attach event listeners (button clicks)
+- Update in real-time (email counts, load states)
+
+The actual functionality and interactivity come from app.js JavaScript file,
+while styling comes from styles.css CSS file.
+
+This is a well-structured, semantic HTML5 document that provides a complete
+Gmail-like email interface.
+
+================================================================================
+Generated: February 8, 2026
+================================================================================
